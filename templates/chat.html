@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Si Kancil Berlari - Portal Layanan Digital Kota Bogor</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --green-primary: #00563F;
+            --green-secondary: #00855A;
+            --green-light: #10B981;
+            --gold: #D4AF37;
+            --gold-light: #F4E4B0;
+            --cream: #FFF8E7;
+            --dark: #0F172A;
+            --dark-secondary: #1E293B;
+            --text-light: #F1F5F9;
+            --text-muted: #94A3B8;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Animated Background */
+        .bg-decoration {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .bg-circle {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.15;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .bg-circle-1 {
+            width: 600px;
+            height: 600px;
+            background: var(--green-secondary);
+            top: -200px;
+            left: -200px;
+        }
+
+        .bg-circle-2 {
+            width: 500px;
+            height: 500px;
+            background: var(--gold);
+            bottom: -150px;
+            right: -150px;
+            animation-delay: -10s;
+        }
+
+        .bg-circle-3 {
+            width: 400px;
+            height: 400px;
+            background: var(--green-light);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-delay: -5s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -30px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+        }
+
+        /* Main Container */
+        .app-container {
+            width: 100%;
+            max-width: 1400px;
+            height: 95vh;
+            max-height: 950px;
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            gap: 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Left Panel - Navigation */
+        .nav-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(30px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 32px;
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo-badge {
+            width: 72px;
+            height: 72px;
+            background: linear-gradient(135deg, var(--green-secondary), var(--green-light));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 0 8px 32px rgba(16, 185, 129, 0.3);
+        }
+
+        .logo-badge::before {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            background: linear-gradient(135deg, var(--green-light), var(--gold));
+            border-radius: 22px;
+            z-index: -1;
+            opacity: 0.3;
+            animation: pulse-border 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse-border {
+            0%, 100% { transform: scale(1); opacity: 0.3; }
+            50% { transform: scale(1.05); opacity: 0.6; }
+        }
+
+        .logo-badge img {
+            width: 56px;
+            height: 56px;
+            object-fit: contain;
+        }
+
+        .logo-badge i {
+            font-size: 36px;
+            color: white;
+        }
+
+        .logo-text h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text-light);
+            margin-bottom: 4px;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-text p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .info-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .info-card {
+            background: linear-gradient(135deg, rgba(0, 133, 90, 0.1), rgba(16, 185, 129, 0.05));
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            border-radius: 16px;
+            padding: 20px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .info-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--green-light), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .info-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--green-light);
+            box-shadow: 0 12px 40px rgba(16, 185, 129, 0.2);
+        }
+
+        .info-card:hover::before {
+            opacity: 0.1;
+        }
+
+        .info-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .info-card-title {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .info-card-icon {
+            width: 32px;
+            height: 32px;
+            background: rgba(16, 185, 129, 0.2);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--green-light);
+        }
+
+        .info-card-value {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-light);
+            line-height: 1;
+        }
+
+        .menu-section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            overflow-y: auto;
+        }
+
+        .menu-section::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .menu-section::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        .menu-title {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .menu-item {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .menu-item:hover {
+            background: rgba(16, 185, 129, 0.15);
+            border-color: var(--green-light);
+            transform: translateX(8px);
+        }
+
+        .menu-item i {
+            font-size: 1.1rem;
+            color: var(--green-light);
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Right Panel - Chat */
+        .chat-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(30px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 32px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        .chat-header {
+            padding: 28px 32px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .chat-header-info h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.3rem;
+            color: var(--text-light);
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .chat-header-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--green-light);
+            border-radius: 50%;
+            box-shadow: 0 0 12px var(--green-light);
+            animation: pulse-dot 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        .chat-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .action-btn {
+            width: 44px;
+            height: 44px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: var(--text-light);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .action-btn:hover {
+            background: var(--green-light);
+            border-color: var(--green-light);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(16, 185, 129, 0.3);
+        }
+
+        .action-btn i {
+            color: var(--text-light);
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .chat-messages::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .chat-messages::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        .welcome-box {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(244, 228, 176, 0.05));
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            border-radius: 24px;
+            padding: 48px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .welcome-box::before {
+            content: '🏛️';
+            position: absolute;
+            font-size: 120px;
+            top: -20px;
+            right: -20px;
+            opacity: 0.1;
+        }
+
+        .welcome-box h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2rem;
+            color: var(--text-light);
+            margin-bottom: 16px;
+            font-weight: 700;
+        }
+
+        .welcome-box p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            line-height: 1.7;
+            margin-bottom: 32px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .suggestion-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+        }
+
+        .suggestion-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 12px;
+        }
+
+        .suggestion-card:hover {
+            background: rgba(16, 185, 129, 0.1);
+            border-color: var(--green-light);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(16, 185, 129, 0.2);
+        }
+
+        .suggestion-card i {
+            font-size: 2rem;
+            color: var(--gold);
+        }
+
+        .suggestion-card span {
+            color: var(--text-light);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .message-wrapper {
+            display: flex;
+            gap: 14px;
+            animation: slideUp 0.4s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message-wrapper.user-message {
+            flex-direction: row-reverse;
+        }
+
+        .message-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--green-secondary), var(--green-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 4px 16px rgba(16, 185, 129, 0.3);
+        }
+
+        .message-avatar i {
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .message-content-wrapper {
+            max-width: 70%;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .message-bubble {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px 20px 20px 4px;
+            padding: 18px 24px;
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .user-message .message-bubble {
+            background: linear-gradient(135deg, var(--green-secondary), var(--green-light));
+            border: none;
+            border-radius: 20px 20px 4px 20px;
+            box-shadow: 0 8px 24px rgba(16, 185, 129, 0.3);
+        }
+
+        .message-time {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            padding: 0 8px;
+        }
+
+        .typing-indicator {
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+        }
+
+        .typing-dots {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px 20px 20px 4px;
+            padding: 18px 24px;
+            display: flex;
+            gap: 6px;
+        }
+
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--green-light);
+            border-radius: 50%;
+            animation: typing 1.4s ease-in-out infinite;
+        }
+
+        .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes typing {
+            0%, 60%, 100% { transform: translateY(0); opacity: 0.5; }
+            30% { transform: translateY(-10px); opacity: 1; }
+        }
+
+        .chat-input-area {
+            padding: 24px 32px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .input-container {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 8px;
+            transition: all 0.3s;
+        }
+
+        .input-container:focus-within {
+            border-color: var(--green-light);
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
+        }
+
+        .chat-input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: var(--text-light);
+            font-size: 0.95rem;
+            padding: 14px 18px;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .chat-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .input-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .input-btn {
+            width: 44px;
+            height: 44px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: var(--text-light);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .input-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .send-button {
+            background: linear-gradient(135deg, var(--green-secondary), var(--green-light));
+            border: none;
+        }
+
+        .send-button:hover:not(:disabled) {
+            box-shadow: 0 8px 24px rgba(16, 185, 129, 0.4);
+            transform: scale(1.05);
+        }
+
+        .send-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .app-container {
+                grid-template-columns: 320px 1fr;
+            }
+        }
+
+        @media (max-width: 968px) {
+            .app-container {
+                grid-template-columns: 1fr;
+                height: 100vh;
+            }
+
+            .nav-panel {
+                display: none;
+            }
+
+            .chat-panel {
+                border-radius: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 0;
+            }
+
+            .app-container {
+                max-height: 100vh;
+                gap: 0;
+            }
+
+            .chat-header {
+                padding: 20px 24px;
+            }
+
+            .chat-messages {
+                padding: 24px 20px;
+            }
+
+            .message-content-wrapper {
+                max-width: 80%;
+            }
+
+            .welcome-box {
+                padding: 32px 24px;
+            }
+
+            .welcome-box h3 {
+                font-size: 1.5rem;
+            }
+
+            .suggestion-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .chat-input-area {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-decoration">
+        <div class="bg-circle bg-circle-1"></div>
+        <div class="bg-circle bg-circle-2"></div>
+        <div class="bg-circle bg-circle-3"></div>
+    </div>
+
+    <div class="app-container">
+        <!-- Left Navigation Panel -->
+        <aside class="nav-panel">
+            <div class="logo-section">
+                <div class="logo-badge">
+                    <img src="{{ url_for('static', filename='kotabogor.png') }}" alt="Logo Kota Bogor">
+                </div>
+                <div class="logo-text">
+                    <h1>Si Kancil Berlari</h1>
+                    <p>Kota Bogor Digital</p>
+                </div>
+            </div>
+
+            <div class="info-cards">
+                <div class="info-card">
+                    <div class="info-card-header">
+                        <span class="info-card-title">Response Time</span>
+                        <div class="info-card-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                    </div>
+                    <div class="info-card-value">< 2s</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-card-header">
+                        <span class="info-card-title">Total Layanan</span>
+                        <div class="info-card-icon">
+                            <i class="fas fa-tasks"></i>
+                        </div>
+                    </div>
+                    <div class="info-card-value">24/7</div>
+                </div>
+            </div>
+
+            <div class="menu-section">
+                <div class="menu-title">Menu Cepat</div>
+                <button class="menu-item" onclick="quickSend('Cara membuat e-KTP')">
+                    <i class="fas fa-id-card"></i>
+                    <span>Pembuatan e-KTP</span>
+                </button>
+                <button class="menu-item" onclick="quickSend('Pengurusan Kartu Keluarga')">
+                    <i class="fas fa-users"></i>
+                    <span>Kartu Keluarga</span>
+                </button>
+                <button class="menu-item" onclick="quickSend('Informasi IMB')">
+                    <i class="fas fa-building"></i>
+                    <span>Izin Bangunan</span>
+                </button>
+                <button class="menu-item" onclick="quickSend('Layanan pengaduan')">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <span>Pengaduan Online</span>
+                </button>
+                <button class="menu-item" onclick="quickSend('Kontak emergency')">
+                    <i class="fas fa-phone-alt"></i>
+                    <span>Kontak Darurat</span>
+                </button>
+                <button class="menu-item" onclick="clearChat()">
+                    <i class="fas fa-trash-alt"></i>
+                    <span>Hapus Riwayat</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Right Chat Panel -->
+        <main class="chat-panel">
+            <header class="chat-header">
+                <div class="chat-header-info">
+                    <h2>Portal Layanan Digital Pemerintah Kota Bogor</h2>
+                    <div class="chat-header-status">
+                        <span class="status-dot"></span>
+                        <span>Aktif - Siap Melayani</span>
+                    </div>
+                </div>
+                <div class="chat-actions">
+                    <a href="{{ url_for('settings') }}" class="action-btn" title="Pengaturan">
+                        <i class="fas fa-cog"></i>
+                    </a>
+                    <button class="action-btn" onclick="clearChat()" title="Bersihkan Chat">
+                        <i class="fas fa-broom"></i>
+                    </button>
+                </div>
+            </header>
+
+            <div class="chat-messages" id="chatMessages">
+                <div class="welcome-box">
+                    <h3>Selamat Datang di Portal Layanan Digital</h3>
+                    <p>
+                        Saya adalah Si Kancil Berlari, asisten virtual resmi Pemerintah Kota Bogor. 
+                        Saya siap membantu Anda mengakses informasi dan layanan publik dengan cepat dan mudah.
+                    </p>
+                    <div class="suggestion-grid">
+                        <div class="suggestion-card" onclick="quickSend('Informasi layanan publik')">
+                            <i class="fas fa-info-circle"></i>
+                            <span>Info Layanan</span>
+                        </div>
+                        <div class="suggestion-card" onclick="quickSend('Syarat pembuatan dokumen')">
+                            <i class="fas fa-file-alt"></i>
+                            <span>Syarat Dokumen</span>
+                        </div>
+                        <div class="suggestion-card" onclick="quickSend('Kontak layanan')">
+                            <i class="fas fa-phone"></i>
+                            <span>Kontak</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="message-wrapper">
+                    <div class="message-avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="message-content-wrapper">
+                        <div class="message-bubble">
+                            Halo! 👋 Saya Si Kancil Berlari, asisten digital Kota Bogor. Saya dapat membantu Anda dengan:
+                            <br><br>
+                            ✅ Informasi layanan administrasi kependudukan
+                            <br>✅ Persyaratan pengurusan dokumen
+                            <br>✅ Prosedur perizinan usaha
+                            <br>✅ Pengaduan dan aspirasi masyarakat
+                            <br><br>
+                            Silakan tanyakan apa yang bisa saya bantu! 😊
+                        </div>
+                        <span class="message-time">Baru saja</span>
+                    </div>
+                </div>
+
+                <!-- Dynamic content from Flask - chat history -->
+                {% for h in history %}
+                    {% if h.user %}
+                        <!-- User message -->
+                        <div class="message-wrapper user-message">
+                            <div class="message-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="message-content-wrapper">
+                                <div class="message-bubble">
+                                    {{ h.user }}
+                                </div>
+                                <span class="message-time">{{ h.timestamp if h.timestamp else 'Baru saja' }}</span>
+                            </div>
+                        </div>
+                    {% endif %}
+                    
+                    {% if h.bot %}
+                        <!-- Bot response -->
+                        <div class="message-wrapper">
+                            <div class="message-avatar">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <div class="message-content-wrapper">
+                                <div class="message-bubble">
+                                    {{ h.bot|safe }}
+                                </div>
+                                <span class="message-time">{{ h.timestamp if h.timestamp else 'Baru saja' }}</span>
+                            </div>
+                        </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+
+            <div class="chat-input-area">
+                <form method="POST" action="{{ url_for('chat') }}" class="input-container" id="chatForm" autocomplete="off">
+                    <input 
+                        type="text" 
+                        name="message"
+                        class="chat-input" 
+                        id="messageInput"
+                        placeholder="Ketik pertanyaan Anda di sini..."
+                        autocomplete="off"
+                        required
+                    >
+                    <div class="input-actions">
+                        <button type="submit" class="input-btn send-button" id="sendBtn">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const chatMessages = document.getElementById('chatMessages');
+        const messageInput = document.getElementById('messageInput');
+        const sendBtn = document.getElementById('sendBtn');
+        const chatForm = document.getElementById('chatForm');
+
+        // Get current timestamp with better formatting
+        function getCurrentTimestamp() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('id-ID', { 
+                hour: '2-digit', 
+                minute: '2-digit' 
+            });
+            const dateString = now.toLocaleDateString('id-ID', { 
+                day: 'numeric', 
+                month: 'short' 
+            });
+            return `${timeString} • ${dateString}`;
+        }
+
+        // Scroll to bottom of chat
+        function scrollToBottom(behavior = 'smooth') {
+            chatMessages.scrollTo({
+                top: chatMessages.scrollHeight,
+                behavior: behavior
+            });
+        }
+
+        // Quick send function for suggestion cards
+        function quickSend(text) {
+            // Set the input value
+            messageInput.value = text;
+            
+            // Reset button state
+            sendBtn.disabled = false;
+            sendBtn.dataset.submitting = 'false';
+            sendBtn.innerHTML = '<i class="fas fa-paper-plane"></i>';
+            
+            // Small delay to ensure value is set, then submit
+            setTimeout(function() {
+                // Use requestSubmit to trigger validation and submit event
+                if (chatForm.requestSubmit) {
+                    chatForm.requestSubmit(sendBtn);
+                } else {
+                    // Fallback: manually trigger submit
+                    const submitEvent = new Event('submit', {bubbles: true, cancelable: true});
+                    chatForm.dispatchEvent(submitEvent);
+                }
+            }, 50);
+        }
+
+        // Enhanced message formatting function
+        function formatMessages() {
+            document.querySelectorAll('.message-bubble').forEach(bubble => {
+                // Skip if already formatted
+                if (bubble.dataset.formatted) return;
+                
+                // Convert markdown-like formatting to HTML
+                let content = bubble.innerHTML;
+                
+                // Convert **bold** to <strong>
+                content = content.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+                
+                // Convert *italic* to <em>
+                content = content.replace(/\*(.*?)\*/g, '<em>$1</em>');
+                
+                // Convert lists (lines starting with - or * or •)
+                content = content.replace(/^([-*•] .*)(\n[-*•] .*)*/gm, function(match) {
+                    const items = match.split(/\n[-*•] /);
+                    let html = '<ul>';
+                    items.forEach((item, index) => {
+                        if (item.trim()) {
+                            html += `<li>${index === 0 ? item.replace(/^[-*•] /, '') : item}</li>`;
+                        }
+                    });
+                    html += '</ul>';
+                    return html;
+                });
+                
+                // Convert numbered lists (lines starting with 1. 2. etc.)
+                content = content.replace(/^(\d+\..*)(\n\d+\..*)*/gm, function(match) {
+                    const items = match.split(/\n\d+\./);
+                    let html = '<ol>';
+                    items.forEach((item, index) => {
+                        if (item.trim()) {
+                            html += `<li>${index === 0 ? item.replace(/^\d+\./, '') : item}</li>`;
+                        }
+                    });
+                    html += '</ol>';
+                    return html;
+                });
+                
+                // Convert code blocks (between ```)
+                content = content.replace(/```([^`]+)```/g, '<pre><code>$1</code></pre>');
+                
+                // Convert inline code (`code`)
+                content = content.replace(/`([^`]+)`/g, '<code>$1</code>');
+                
+                // Convert links [text](url)
+                content = content.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank">$1</a>');
+                
+                bubble.innerHTML = content;
+                bubble.dataset.formatted = 'true';
+            });
+        }
+
+        // Show typing indicator
+        function showTyping() {
+            const typingHTML = `
+                <div class="typing-indicator" id="typingIndicator">
+                    <div class="message-avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="typing-dots">
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                    </div>
+                </div>
+            `;
+            chatMessages.insertAdjacentHTML('beforeend', typingHTML);
+            scrollToBottom();
+        }
+
+        // Hide typing indicator
+        function hideTyping() {
+            const typing = document.getElementById('typingIndicator');
+            if (typing) typing.remove();
+        }
+
+        // Add user message to chat
+        function addUserMessage(message) {
+            const timestamp = getCurrentTimestamp();
+            const messageHTML = `
+                <div class="message-wrapper user-message">
+                    <div class="message-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="message-content-wrapper">
+                        <div class="message-bubble">
+                            ${message}
+                        </div>
+                        <span class="message-time">${timestamp}</span>
+                    </div>
+                </div>
+            `;
+            chatMessages.insertAdjacentHTML('beforeend', messageHTML);
+            scrollToBottom();
+        }
+
+        // Form submission handler
+        chatForm.addEventListener('submit', function(e) {
+            // Prevent double submission only if already processing
+            if (sendBtn.dataset.submitting === 'true') {
+                e.preventDefault();
+                return false;
+            }
+            
+            const message = messageInput.value.trim();
+            if (!message) {
+                e.preventDefault();
+                return false;
+            }
+            
+            // Mark as submitting and disable button during submission
+            sendBtn.dataset.submitting = 'true';
+            sendBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+            
+            // Allow form to submit normally
+            return true;
+        });
+
+        // Clear chat function
+        function clearChat() {
+            const confirmClear = confirm('Apakah Anda yakin ingin menghapus seluruh riwayat percakapan?');
+            if (confirmClear) {
+                // Create a form to submit POST request
+                const form = document.createElement('form');
+                form.method = 'POST';
+                form.action = '/reset';
+                document.body.appendChild(form);
+                form.submit();
+            }
+        }
+
+        // Enable send button when input has content
+        messageInput.addEventListener('input', function() {
+            const hasContent = this.value.trim() !== '';
+            sendBtn.disabled = !hasContent;
+            // Reset submitting state if user types again
+            if (hasContent) {
+                sendBtn.dataset.submitting = 'false';
+            }
+        });
+
+        // Handle Enter key for submission (but allow Shift+Enter for new lines)
+        messageInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                if (this.value.trim() && !sendBtn.disabled) {
+                    chatForm.dispatchEvent(new Event('submit', {bubbles: true, cancelable: true}));
+                }
+            }
+        });
+
+        // Initialize on page load
+        window.addEventListener('load', function() {
+            hideTyping();
+            formatMessages();
+            scrollToBottom('auto');
+            messageInput.focus();
+            // Enable button if there's already content, otherwise disable
+            const hasContent = messageInput.value.trim() !== '';
+            sendBtn.disabled = !hasContent;
+            sendBtn.dataset.submitting = 'false';
+        });
+    </script>
+</body>
+</html>
